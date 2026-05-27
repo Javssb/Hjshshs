@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ابشر | تطبيق طلبات</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#f5f5f5;
+}
+
+header{
+
+background:#ff6b00;
+
+padding:20px;
+
+color:white;
+
+font-size:28px;
+
+font-weight:bold;
+
+text-align:center;
+
+box-shadow:0 2px 10px rgba(0,0,0,0.2);
+
+}
+
+.banner{
+
+height:220px;
+
+background:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200') center/cover;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+color:white;
+
+font-size:38px;
+
+font-weight:bold;
+
+text-shadow:0 0 10px black;
+
+}
+
+.categories{
+
+display:flex;
+
+gap:15px;
+
+overflow:auto;
+
+padding:15px;
+
+}
+
+.cat{
+
+min-width:110px;
+
+background:white;
+
+padding:15px;
+
+border-radius:18px;
+
+text-align:center;
+
+font-size:18px;
+
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+
+cursor:pointer;
+
+transition:0.3s;
+
+}
+
+.cat:hover{
+
+transform:scale(1.05);
+
+background:#ff6b00;
+
+color:white;
+
+}
+
+.products{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+gap:20px;
+
+padding:20px;
+
+}
+
+.card{
+
+background:white;
+
+border-radius:20px;
+
+overflow:hidden;
+
+box-shadow:0 3px 15px rgba(0,0,0,0.1);
+
+transition:0.3s;
+
+}
+
+.card:hover{
+
+transform:translateY(-5px);
+
+}
+
+.card img{
+
+width:100%;
+height:170px;
+object-fit:cover;
+
+}
+
+.info{
+
+padding:15px;
+
+}
+
+.info h3{
+
+margin-bottom:10px;
+
+font-size:22px;
+
+}
+
+.price{
+
+color:#ff6b00;
+
+font-size:20px;
+
+margin-bottom:15px;
+
+}
+
+button{
+
+width:100%;
+
+padding:12px;
+
+border:none;
+
+border-radius:12px;
+
+background:#ff6b00;
+
+color:white;
+
+font-size:18px;
+
+cursor:pointer;
+
+transition:0.3s;
+
+}
+
+button:hover{
+
+background:#e45f00;
+
+}
+
+#cart{
+
+position:fixed;
+
+bottom:20px;
+left:20px;
+
+background:#111;
+
+color:white;
+
+padding:15px 20px;
+
+border-radius:15px;
+
+font-size:20px;
+
+z-index:999;
+
+box-shadow:0 0 15px rgba(0,0,0,0.3);
+
+}
+
+footer{
+
+margin-top:30px;
+
+padding:20px;
+
+text-align:center;
+
+background:#222;
+
+color:white;
+
+font-size:18px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+ابشر 🚀
+</header>
+
+<div class="banner">
+أطلب أكلك بسرعة 🔥
+</div>
+
+<div class="categories">
+
+<div class="cat">🍔 بركر</div>
+
+<div class="cat">🍕 بيتزا</div>
+
+<div class="cat">🥤 مشروبات</div>
+
+<div class="cat">🍗 دجاج</div>
+
+<div class="cat">🍰 حلويات</div>
+
+</div>
+
+<div class="products">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1000">
+
+<div class="info">
+
+<h3>بركر لحم</h3>
+
+<div class="price">8$</div>
+
+<button onclick="addToCart('بركر لحم',8)">
+أضف للسلة
+</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1000">
+
+<div class="info">
+
+<h3>بيتزا إيطالية</h3>
+
+<div class="price">12$</div>
+
+<button onclick="addToCart('بيتزا',12)">
+أضف للسلة
+</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=1000">
+
+<div class="info">
+
+<h3>وجبة دجاج</h3>
+
+<div class="price">10$</div>
+
+<button onclick="addToCart('دجاج',10)">
+أضف للسلة
+</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=1000">
+
+<div class="info">
+
+<h3>كوكتيل</h3>
+
+<div class="price">5$</div>
+
+<button onclick="addToCart('كوكتيل',5)">
+أضف للسلة
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div id="cart">
+
+🛒 السلة:
+<span id="count">0</span>
+
+|
+
+💰
+<span id="total">0</span>
+$
+
+</div>
+
+<footer>
+
+ابشر © 2026
+
+</footer>
+
+<script>
+
+////////////////////////////////////////////////////
+// CART SYSTEM
+////////////////////////////////////////////////////
+
+let count = 0;
+
+let total = 0;
+
+function addToCart(name,price){
+
+count++;
+
+total += price;
+
+document.getElementById("count")
+.innerText = count;
+
+document.getElementById("total")
+.innerText = total;
+
+////////////////////////////////////////////////////
+// ALERT
+////////////////////////////////////////////////////
+
+alert(
+
+"تم إضافة " + name + " للسلة 🔥"
+
+);
+
+}
+
+</script>
+
+</body>
+
+</html>
